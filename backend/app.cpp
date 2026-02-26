@@ -45,7 +45,7 @@ int main() {
         // Simple HTTP response
         std::string response = "HTTP/1.1 200 OK\r\n";
         response += "Content-Type: text/plain\r\n";
-        response += "Connection: close\r\n\r\n";
+        response += "Connection: keep-alive\r\n\r\n";
         response += "Served by backend: " + std::string(hostname) + "\n";
         
         send(client_fd, response.c_str(), response.length(), 0);
